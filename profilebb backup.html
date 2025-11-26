@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile bbb</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+
+  <div class="relative">
+    <img src="profile bg.jpg" alt="Background" class="h-[200px] w-full object-cover">
+    <div class="p-1 bg-white rounded-full absolute left-1/2 -translate-x-1/2 -bottom-[70px]">
+      <img id="profilepic" src="shannn.jpg" alt="Profile Pic"
+        class="w-[130px] h-[130px] rounded-full border object-cover relative">
+      <button onclick="openCamera()"
+        class="absolute bottom-2 right-2 bg-gray-200 p-1 rounded-full text-xl shadow">📸</button>
+    </div>
+  </div>
+
+  <div id="cameraContainer" class="hidden fixed inset-0 bg-black bg-opacity-80 flex justify-center items-center z-50">
+    <div class="bg-white p-4 rounded-lg shadow-lg flex flex-col items-center">
+      <video id="video" autoplay class="w-[300px] h-[200px] rounded-md mb-4"></video>
+      <div class="flex gap-4">
+        <button onclick="capture()" class="bg-green-600 text-white px-4 py-2 rounded">Capture</button>
+        <button onclick="closeCamera()" class="bg-red-600 text-white px-4 py-2 rounded">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="ml-[635px] mt-[80px]">
+    <button id="EditBtn" class="bg-blue-900 text-white w-[80px] h-8 rounded-md">Edit</button>
+    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+  </div>
+
+  <!-- Personal info -->
+  <div class="flex flex-col items-center mt-10">
+    <h2 class="text-3xl font-medium" id="usernameDisplay">Your Name</h2>
+    <h2 class="text-gray-600">Software Engineer at Tailwind CSS</h2>
+    <h2 class="text-gray-600">Punjab, Pakistan</h2>
+  </div>
+  <div class="flex flex-col mt-10 ml-10">
+    <div class="flex flex-col mt-10">
+      <h1 class="text-2xl font-bold ml-10">Personal Info</h1><br>
+      <div class="flex ml-10">
+        <h2 class="font-bold">Birthday:</h2>
+        <h2 class="ml-4 text-gray-600">01-01-2002</h2>
+      </div><br>
+      <div class="flex ml-10">
+        <h2 class="font-bold">Joined:</h2>
+        <h2 class="ml-4 text-gray-600">10-May-2012</h2>
+      </div><br>
+      <div class="flex ml-10">
+        <h2 class="font-bold">Email:</h2>
+        <h2 class="ml-4 text-gray-600">Shaan000057@gmail.com</h2>
+      </div><br>
+      <div class="flex ml-10">
+        <h2 class="font-bold">Location:</h2>
+        <h2 class="ml-4 text-gray-600">Bahawalpur, Punjab</h2>
+      </div><br>
+      <div class="flex ml-10 mt-4">
+        <h2 class="font-bold">Balance:</h2>
+        <h2 class="ml-4 text-green-600" id="user-balance">Rs. 0</h2>
+      </div>
+      <div class="flex ml-10">
+        <h2 class="font-bold">About:</h2>
+        <h2 class="ml-4 text-gray-600">Every day is a chance to learn something new and grow stronger.</h2>
+      </div>
+    </div>
+
+
+
+
+
+    <div class="mt-12">
+      <h2 class="font-bold ml-10 text-2xl">Login History</h2>
+      <div class="flex justify-between items-center bg-gray-200 border px-4 py-2 ml-4 mr-10">
+        <div class="font-bold w-1/3 text-left">Photo</div>
+        <div class="font-bold w-1/3 text-center">Date</div>
+        <div class="font-bold w-1/3 text-right">Browser</div>
+      </div>
+      <div id="historyContainer" class="ml-4 mr-10"></div>
+      <div id="loginpagination" class="ml-10 mt-4 flex gap-2"></div>
+      <button id="clearLoginHistory" class="bg-red-600 text-white w-[200px] h-12 rounded-md mt-6 ml-10">Clear Login
+        History</button>
+    </div>
+
+    <hr class="my-10 border-t">
+
+
+    <!-- <button onclick="window.location.href='transaction.html'" class="bg-blue-800 text-white w-[200px] h-12 rounded-md mt-6 ml-10">Transaction</button> -->
+    <a href="transaction .html"
+      class="bg-blue-800 text-white w-[200px] h-12 rounded-md mt-6 ml-10 flex items-center justify-center ">Transaction</a>
+
+    <!-- Search Bar + Checkboxes -->
+    <div class="mt-10">
+      <h2 class="font-bold ml-10 text-2xl">Transaction History</h2><br>
+
+      <div class="flex my-5 mx-auto px-5 gap-10 flex-wrap">
+        <label><input type="checkbox" class="txn-filter" value="cardNumber" checked> Transaction ID</label>
+        <label><input type="checkbox" class="txn-filter" value="amount" checked> Amount</label>
+        <label><input type="checkbox" class="txn-filter" value="date" checked> Date</label>
+        <label><input type="checkbox" class="txn-filter" value="status" checked> Status</label>
+      </div>
+
+      <input id="txnSearchInput" placeholder="Search by ID, Amount, Date, Status etc."
+        class="w-[900px] p-2 bg-gray-100 text-gray-900 rounded-md border ml-5">
+    </div>
+
+
+    <table class="min-w-full mt-6 table-auto mx-auto">
+      <thead>
+        <tr class="bg-gray-100">
+          <th class="px-4 py-2 text-left">Transaction ID</th>
+          <th class="px-4 py-2 text-left">Amount</th>
+          <th class="px-4 py-2 text-left">Date</th>
+          <th class="px-4 py-2 text-left">Status</th>
+        </tr>
+      </thead>
+
+      <div class="flex gap-4 flex-wrap">
+        <input id="searchId" oninput="searchWithFilters()" type="text" placeholder="Search Transaction ID"
+          class="border px-3 py-1 rounded w-60">
+
+        <input id="searchAmount" oninput="searchWithFilters()" type="text" placeholder="Search Amount"
+          class="border px-3 py-1 rounded w-60">
+
+        <input id="searchDate" oninput="searchWithFilters()" type="text" placeholder="Search Date (e.g. 2025-08-01)"
+          class="border px-3 py-1 rounded w-60">
+
+
+        <select id="searchStatus" onchange="searchWithFilters()" class="border px-3 py-1 rounded w-60">
+          <option value="all">all</option>
+          <option value="failed">failed</option>
+          <option value="success">success</option>
+        </select>
+
+
+
+
+        <div id="historyContainer">
+        </div>
+
+        <ul id="results" class="mt-4 list-disc ml-5"></ul>
+
+        <tbody id="transactionHistory"></tbody>
+    </table>
+    <div id="transactionPagination" class="ml-10 mt-4 flex gap-2"></div>
+    <button id="clearTransactionHistory" class="bg-red-600 text-white w-[200px] h-12 rounded-md mt-6 ml-10">Clear
+      Transaction History</button>
+
+    <script>
+
+
+      document.getElementById("EditBtn").onclick = function () {
+        document.getElementById("fileInput").click();
+      };
+
+      document.getElementById("fileInput").onchange = function (event) {
+        const file = event.target.files[0];
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+          const imgData = e.target.result;
+          document.getElementById("profilepic").src = imgData;
+          localStorage.setItem("profileImage", imgData);
+        };
+
+        if (file) {
+          reader.readAsDataURL(file);
+        }
+      };
+
+
+
+
+
+
+
+
+
+      const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+      if (!loggedInUser) {
+        alert("User not logged in!");
+        window.location.href = "login.html";
+      }
+      document.getElementById("usernameDisplay").textContent = loggedInUser.lastname || loggedInUser.username;
+
+      // User balance
+      const userBalanceKey = `userBalance_${loggedInUser.username}`;
+      const storedBalance = localStorage.getItem(userBalanceKey);
+      document.getElementById("user-balance").textContent = storedBalance
+        ? "Rs. " + Number(storedBalance).toLocaleString("en-PK")
+        : (loggedInUser.balance !== undefined ? "Rs. " + Number(loggedInUser.balance).toLocaleString("en-PK") : "Rs. 0");
+
+
+      const profileImage = localStorage.getItem("profileImage");
+      if (profileImage) document.getElementById("profilepic").src = profileImage;
+
+      const loginKey = `loginHistory_${loggedInUser.lastname}`;
+      const loginHistory = JSON.parse(localStorage.getItem(loginKey)) || [];
+      let loginCurrentPage = 1;
+      const loginItemsPerPage = 3;
+
+      function showLoginHistoryPage(page) {
+        const container = document.getElementById("historyContainer");
+        container.innerHTML = '';
+        const start = (page - 1) * loginItemsPerPage;
+        const end = start + loginItemsPerPage;
+        const items = loginHistory.slice(start, end);
+
+        items.forEach(entry => {
+          const row = document.createElement("div");
+          row.className = "flex justify-between items-center border border-gray-300 px-4 py-4";
+          const photoHtml = entry.photo
+            ? `<img src="${entry.photo}" class="w-24 h-24 rounded-full object-cover">`
+            : `<span class="text-gray-400">No Photo</span>`;
+          row.innerHTML = `
+      <div class="w-1/3 text-left">${photoHtml}</div>
+      <div class="w-1/3 text-center">${entry.date}</div>
+      <div class="w-1/3 text-right">${entry.browser}</div>`;
+          container.appendChild(row);
+        });
+        updateLoginPagination();
+      }
+
+      function updateLoginPagination() {
+        const totalPages = Math.ceil(loginHistory.length / loginItemsPerPage) || 1;
+        const pagDiv = document.getElementById("loginpagination");
+        pagDiv.innerHTML = '';
+
+        const prev = document.createElement("button");
+        prev.innerText = "Previous";
+        prev.disabled = loginCurrentPage === 1;
+        prev.className = "px-3 py-1 bg-gray-300 rounded";
+        prev.onclick = () => changeLoginPage(-1);
+        pagDiv.appendChild(prev);
+
+        for (let i = 1; i <= totalPages; i++) {
+          const btn = document.createElement("button");
+          btn.innerText = i;
+          btn.className = `px-3 py-1 rounded ${loginCurrentPage === i ? 'bg-blue-500 text-white' : 'bg-gray-200'}`;
+          btn.onclick = () => goToLoginPage(i);
+          pagDiv.appendChild(btn);
+        }
+
+        const next = document.createElement("button");
+        next.innerText = "Next";
+        next.disabled = loginCurrentPage === totalPages;
+        next.className = "px-3 py-1 bg-gray-300 rounded";
+        next.onclick = () => changeLoginPage(1);
+        pagDiv.appendChild(next);
+      }
+
+      function changeLoginPage(d) {
+        const total = Math.ceil(loginHistory.length / loginItemsPerPage);
+        loginCurrentPage = Math.min(Math.max(1, loginCurrentPage + d), total);
+        showLoginHistoryPage(loginCurrentPage);
+      }
+      function goToLoginPage(p) {
+        loginCurrentPage = p;
+        showLoginHistoryPage(p);
+      }
+
+      showLoginHistoryPage(loginCurrentPage);
+
+      document.getElementById("clearLoginHistory").onclick = () => {
+        localStorage.removeItem(loginKey);
+        alert("Login history cleared.");
+        window.location.reload();
+      };
+
+
+      const transactionStorageKey = `tnxHistory_${loggedInUser.username}`;
+      const transactionData = JSON.parse(localStorage.getItem(transactionStorageKey)) || [];
+      let txnCurrentPage = 1;
+      const txnItemsPerPage = 4;
+
+      const selectedColumns = new Set(["cardNumber", "amount", "date", "status"]);
+      const filterCheckboxes = document.querySelectorAll(".txn-filter");
+      const searchInput = document.getElementById("txnSearchInput");
+
+      // Checkbox change handler
+      filterCheckboxes.forEach(cb => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) {
+            selectedColumns.add(cb.value);
+          } else {
+            selectedColumns.delete(cb.value);
+          }
+          txnCurrentPage = 1;
+          showTransactionPage(txnCurrentPage);
+        });
+      });
+
+      // Search input handler
+      searchInput.addEventListener("input", () => {
+        txnCurrentPage = 1;
+        showTransactionPage(txnCurrentPage);
+      });
+
+      function getFilteredData() {
+        console.log('here Im finding');           
+        const query = searchInput.value.toLowerCase().trim();
+        return transactionData.filter(txn => {
+          if (!query) return true;
+          for (let key of selectedColumns) {
+            if (txn[key] && txn[key].toString().toLowerCase().includes(query)) {
+              return true;
+            }
+          }
+          return false;
+        });
+      }
+
+      function showTransactionPage(page) {
+        const tbl = document.getElementById("transactionHistory");
+        tbl.innerHTML = '';
+
+        const filteredData = getFilteredData();
+        const start = (page - 1) * txnItemsPerPage;
+        const end = start + txnItemsPerPage;
+        const items = filteredData.slice(start, end);
+
+        if (items.length === 0) {
+          const row = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 4;
+          td.className = "text-center text-gray-500 py-4";
+          td.textContent = "No Transaction History Found";
+          row.appendChild(td);
+          tbl.appendChild(row);
+        } else {
+          items.forEach(txn => {
+            const row = document.createElement("tr");
+            row.className = "border-b";
+            let rowHTML = '';
+
+            if (selectedColumns.has("cardNumber"))
+              rowHTML += `<td class="here px-4 py-2">${txn.cardNumber || 'N/A'}</td>`;
+            if (selectedColumns.has("amount"))
+              rowHTML += `<td class="px-4 py-2">${txn.amount}</td>`;
+            if (selectedColumns.has("date"))
+              rowHTML += `<td class="px-4 py-2">${txn.date}</td>`;
+            if (selectedColumns.has("status"))
+              rowHTML += `<td class="px-4 py-2">${txn.status}</td>`;
+
+            row.innerHTML = rowHTML;
+            tbl.appendChild(row);
+          });
+        }
+
+        updateTxnPagination(filteredData.length);
+      }
+
+      function updateTxnPagination(totalItems) {
+        const totalPages = Math.ceil(totalItems / txnItemsPerPage) || 1;
+        const div = document.getElementById("transactionPagination");
+        div.innerHTML = '';
+
+        const prev = document.createElement("button");
+        prev.innerText = "Previous";
+        prev.disabled = txnCurrentPage === 1;
+        prev.className = "px-3 py-1 bg-gray-300 rounded";
+        prev.onclick = () => changeTxnPage(-1);
+        div.appendChild(prev);
+
+        for (let i = 1; i <= totalPages; i++) {
+          const btn = document.createElement("button");
+          btn.innerText = i;
+          btn.className = `px-3 py-1 rounded ${txnCurrentPage === i ? 'bg-blue-500 text-white' : 'bg-gray-200'}`;
+          btn.onclick = () => goToTxnPage(i);
+          div.appendChild(btn);
+        }
+
+        const next = document.createElement("button");
+        next.innerText = "Next";
+        next.disabled = txnCurrentPage === totalPages;
+        next.className = "px-3 py-1 bg-gray-300 rounded";
+        next.onclick = () => changeTxnPage(1);
+        div.appendChild(next);
+      }
+
+      function changeTxnPage(d) {
+        const total = Math.ceil(getFilteredData().length / txnItemsPerPage);
+        txnCurrentPage = Math.min(Math.max(1, txnCurrentPage + d), total);
+        showTransactionPage(txnCurrentPage);
+      }
+
+      function goToTxnPage(p) {
+        txnCurrentPage = p;
+        showTransactionPage(p);
+      }
+
+      showTransactionPage(txnCurrentPage);
+
+
+
+
+
+
+
+
+      // const transactionStorageKey = `tnxHistory_${loggedInUser.username}`;
+      // const transactionData = JSON.parse(localStorage.getItem(transactionStorageKey)) || [];
+      // let txnCurrentPage = 1;
+      // const txnItemsPerPage = 4;
+
+      // function showTransactionPage(page) {
+      //   const tbl = document.getElementById("transactionHistory");
+      //   tbl.innerHTML = '';
+      //   const start = (page - 1) * txnItemsPerPage;
+      //   const end = start + txnItemsPerPage;
+      //   const items = transactionData.slice(start, end);
+
+      //   items.forEach(txn => {
+      //     const row = document.createElement("tr");
+      //     row.className = "border-b";
+      //     row.innerHTML = `
+      //       <td class="px-4 py-2">${txn.cardNumber || 'N/A'}</td>
+      //       <td class="px-4 py-2">${txn.amount}</td>
+      //       <td class="px-4 py-2">${txn.date}</td>
+      //       <td class="px-4 py-2">${txn.status}</td>`;
+      //     tbl.appendChild(row);
+      //   });
+      //   updateTxnPagination();
+      // }
+
+      // function updateTxnPagination() {
+      //   const totalPages = Math.ceil(transactionData.length / txnItemsPerPage) || 1;
+      //   const div = document.getElementById("transactionPagination");
+      //   div.innerHTML = '';
+
+      //   const prev = document.createElement("button");
+      //   prev.innerText = "Previous";
+      //   prev.disabled = txnCurrentPage === 1;
+      //   prev.className = "px-3 py-1 bg-gray-300 rounded";
+      //   prev.onclick = () => changeTxnPage(-1);
+      //   div.appendChild(prev);
+
+      //   for (let i = 1; i <= totalPages; i++) {
+      //     const btn = document.createElement("button");
+      //     btn.innerText = i;
+      //     btn.className = `px-3 py-1 rounded ${txnCurrentPage === i ? 'bg-blue-500 text-white' : 'bg-gray-200'}`;
+      //     btn.onclick = () => goToTxnPage(i);
+      //     div.appendChild(btn);
+      //   }
+
+      //   const next = document.createElement("button");
+      //   next.innerText = "Next";
+      //   next.disabled = txnCurrentPage === totalPages;
+      //   next.className = "px-3 py-1 bg-gray-300 rounded";
+      //   next.onclick = () => changeTxnPage(1);
+      //   div.appendChild(next);
+      // }
+
+      // function changeTxnPage(d) {
+      //   const total = Math.ceil(transactionData.length / txnItemsPerPage);
+      //   txnCurrentPage = Math.min(Math.max(1, txnCurrentPage + d), total);
+      //   showTransactionPage(txnCurrentPage);
+      // }
+      // function goToTxnPage(p) {
+      //   txnCurrentPage = p;
+      //   showTransactionPage(p);
+      // }
+
+      // showTransactionPage(txnCurrentPage);
+
+
+
+
+
+
+
+
+
+
+
+
+
+      function openCamera() {
+        const cameraContainer = document.getElementById("cameraContainer");
+        const video = document.getElementById("video");
+
+        navigator.mediaDevices.getUserMedia({ video: true })
+          .then(stream => {
+            video.srcObject = stream;
+            cameraContainer.classList.remove("hidden");
+
+            video.onloadedmetadata = () => {
+              video.play();
+            };
+          })
+          .catch(err => {
+            alert("Camera access denied or not available.");
+            console.error(err);
+          });
+      }
+
+      function capture() {
+        const video = document.getElementById("video");
+
+        // Agar videoWidth ya videoHeight 0 ho to fallback width/height use karo
+        const width = video.videoWidth || 300;
+        const height = video.videoHeight || 200;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+
+        const context = canvas.getContext("2d");
+        context.drawImage(video, 0, 0, width, height);
+
+        const data = canvas.toDataURL("image/png");
+        localStorage.setItem("profileImage", data);
+        document.getElementById("profilepic").src = data;
+
+        closeCamera();
+      }
+
+
+
+
+      function searchAll() {
+        console.log("inside searchAll function")
+        const idVal = document.getElementById("searchId").value.toLowerCase();
+        const amountVal = document.getElementById("searchAmount").value;
+        const dateVal = document.getElementById("searchDate").value;
+        // const statusVal = document.getElementById("searchStatus").value.toLowerCase();
+        const statusVal = document.getElementById("searchStatus").value;
+
+        console.log(searchVal);
+        
+
+        const resultEl = document.getElementById("results");
+        resultEl.innerHTML = "";
+
+        const filtered = transactionData.filter(t => {
+          const matchId = !idVal || (t.cardNumber && t.cardNumber.toLowerCase().includes(idVal));
+          const matchAmount = !amountVal || t.amount == amountVal;
+          const matchDate = !dateVal || t.date.includes(dateVal);
+          // const matchStatus = !statusVal || statusVal === "all" || (t.status && t.status.toLowerCase() === statusVal);
+          const matchStatus = !statusVal || statusVal === "all" || (t.status && t.status.toLowerCase() === statusVal);
+
+          return matchId && matchAmount && matchDate && matchStatus;
+        });
+
+        if (filtered.length === 0) {
+          resultEl.innerHTML = "<li class='text-gray-500'>No matching results</li>";
+          return;
+        }
+
+        filtered.forEach(t => {
+          const li = document.createElement("li");
+          li.textContent = `${t.cardNumber} | Rs. ${t.amount} | ${t.date} | ${t.status}`;
+          li.className = "text-sm text-gray-700";
+          resultEl.appendChild(li);
+        });
+      }
+
+      function searchWithFilters() {
+
+         console.log("inside searchAll function 2222")
+
+        const idVal = document.getElementById("searchId").value.toLowerCase().trim();
+        const amountVal = document.getElementById("searchAmount").value.trim();
+        const dateVal = document.getElementById("searchDate").value.trim();
+        const statusVal = document.getElementById("searchStatus").value.toLowerCase();
+
+
+        const tbl = document.getElementById("transactionHistory");
+        tbl.innerHTML = '';
+
+        const filtered = transactionData.filter(t => {
+
+         
+          const matchId = !idVal || (t.cardNumber && t.cardNumber.toLowerCase().includes(idVal));
+          const matchAmount = !amountVal || (t.amount && t.amount.toString().includes(amountVal));
+          const matchDate = !dateVal || (t.date && t.date.includes(dateVal));
+          const matchStatus = !statusVal || statusVal === "all" || (t.status && t.status.toLowerCase() === statusVal);
+
+          return matchId && matchAmount && matchDate && matchStatus;
+        });
+
+        if (filtered.length === 0) {
+          const row = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 4;
+          td.className = "text-center text-gray-500 py-4";
+          td.textContent = "No Transaction Found";
+          row.appendChild(td);
+          tbl.appendChild(row);
+          return;
+        }
+
+        filtered.forEach(txn => {
+          const row = document.createElement("tr");
+          row.className = "border-b";
+
+          let rowHTML = '';
+          if (selectedColumns.has("cardNumber"))
+            rowHTML += `<td class="px-4 py-2">${txn.cardNumber || 'N/A'}</td>`;
+          if (selectedColumns.has("amount"))
+            rowHTML += `<td class="px-4 py-2">${txn.amount}</td>`;
+          if (selectedColumns.has("date"))
+            rowHTML += `<td class="px-4 py-2">${txn.date}</td>`;
+          if (selectedColumns.has("status"))
+            rowHTML += `<td class="px-4 py-2">${txn.status}</td>`;
+
+          row.innerHTML = rowHTML;
+          tbl.appendChild(row);
+        });
+
+        updateTxnPagination(filtered.length);
+      }
+
+
+
+     
+
+
+    </script>
+
+</body>
+
+</html>

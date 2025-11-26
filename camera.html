@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-400 flex items-center justify-center min-h-screen">
+  <div class="text-center w-[450px] bg-white rounded-xl shadow-md p-5">
+    <h1 class="text-2xl font-bold mb-4">Capture Your Photo</h1>
+
+    
+    <video id="video" autoplay playsinline controlslist="nodownload nofullscreen noremoteplayback"
+      class="rounded-md mx-auto w-full mb-4">
+    </video>
+
+    <canvas id="canvas" class="hidden mx-auto w-full rounded-md mb-4"></canvas>
+
+    <div class="flex justify-center gap-4">
+      <button id="captureBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md">
+        Capture
+      </button>
+
+      <button id="homeBtn" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-md">
+        Go to profile
+      </button>
+    </div>
+
+
+
+
+
+  </div>
+
+  <script>
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const captureBtn = document.getElementById("captureBtn");
+    const homeBtn = document.getElementById("homeBtn");
+    const context = canvas.getContext("2d");
+
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then((stream) => {
+        video.srcObject = stream;
+      })
+      .catch((error) => {
+        console.error("Camera access denied or not available", error);
+        alert("Camera access is required.");
+      });
+
+    async function capturePhoto() {
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      video.classList.add("hidden");
+      canvas.classList.remove("hidden");
+      return true;
+    }
+
+    captureBtn.addEventListener("click", capturePhoto);
+
+    homeBtn.addEventListener("click", async () => {
+      if (canvas.width === 0 || canvas.height === 0) {
+        await capturePhoto();
+      }
+
+      const photoData = canvas.toDataURL("image/png");
+      const user = JSON.parse(localStorage.getItem("loggedInUser"));
+      if (user) {
+        const browser = navigator.userAgent;
+        const date = new Date().toLocaleString();
+        const key = `loginHistory_${user.lastname}`;
+        const loginHistory = JSON.parse(localStorage.getItem(key)) || [];
+
+        loginHistory.push({ date, browser, photo: photoData });
+        localStorage.setItem(key, JSON.stringify(loginHistory));
+
+      }
+
+      window.location.href = "profile.html";
+    });
+  </script>
+</body>
+
+</html>

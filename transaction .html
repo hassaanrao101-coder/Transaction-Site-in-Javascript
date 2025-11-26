@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transaction</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+  <div>
+    <h1 class="font-bold text-4xl ml-[40px] mt-4">Transaction</h1>
+
+    <div id="Moveon" class="flex flex-col">
+      <h2 class="font-bold ml-10 text-2xl mt-4">Card Number:</h2>
+      <input id="cardNumber" placeholder="Card Number"
+        class="w-[400px] p-2 bg-gray-100 text-gray-900 rounded-md border border-gray-300 ml-10 mt-2" />
+
+      <h2 class="font-bold ml-10 text-2xl mt-4">Date:</h2>
+      <input type="date" id="expiryDate"
+        class="w-[400px] mt-2 p-2 bg-gray-100 text-gray-900 rounded-md border border-gray-300 ml-10" />
+
+      <h2 class="font-bold ml-10 text-2xl mt-4">Amount:</h2>
+      <input id="amount" placeholder="Amount" type="number"
+        class="w-[400px] p-2 bg-gray-100 mt-2 text-gray-900 rounded-md border border-gray-300 ml-10" />
+
+      <h2 class="font-bold ml-10 text-2xl mt-4">CVC:</h2>
+      <input id="cvc" placeholder="CVC"
+        class="w-[400px] p-2 bg-gray-100 mt-2 text-gray-900 rounded-md border border-gray-300 ml-10" />
+
+      <h1 class="ml-10 text-gray-500 mt-4">
+        Use test card: 4242424242424242, Expiry date: future date
+      </h1>
+
+      <button id="payBtn" class="bg-blue-500 text-white w-[340px] h-12 rounded-md mt-6 ml-10">
+        Pay
+      </button>
+    </div>
+  </div>
+
+
+
+
+
+
+<script>
+  const validCard = "4242424242424242";
+  const validCVC = "357";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("payBtn").addEventListener("click", () => {
+      const card = document.getElementById("cardNumber").value.trim();
+      const expiry = new Date(document.getElementById("expiryDate").value);
+      const cvc = document.getElementById("cvc").value.trim();
+      const amount = parseFloat(document.getElementById("amount").value);
+
+      if (!card || !expiry || !cvc || isNaN(amount)) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const user = JSON.parse(localStorage.getItem("loggedInUser"));
+      if (!user || !user.username) {
+        alert("User not logged in.");
+        return;
+      }
+
+      const balanceKey = `userBalance_${user.username}`;
+      const tnxKey = `tnxHistory_${user.username}`;
+      let balance = parseFloat(localStorage.getItem(balanceKey)) || user.balance || 0;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      let status = "Success";
+
+      if (card !== validCard) status = "Fail";
+      else if (expiry <= today) status = "Fail";
+      else if (cvc !== validCVC) status = "Fail";
+      else if (amount <= 0) status = "Fail ";
+      else if (amount > balance) status = "Fail ";
+
+      if (status === "Success") {
+        balance -= amount;
+        localStorage.setItem(balanceKey, balance);
+        user.balance = balance;
+        localStorage.setItem("loggedInUser", JSON.stringify(user));
+        alert(`Transaction successful. Remaining Balance: Rs. ${balance}`);
+      } else {
+        alert(status);
+      }
+
+      const tnx = {
+        cardNumber: card,
+        amount,
+        date: new Date().toLocaleString(),
+        cvc,
+        status
+      };
+
+      const history = JSON.parse(localStorage.getItem(tnxKey)) || [];
+      history.unshift(tnx);
+      localStorage.setItem(tnxKey, JSON.stringify(history));
+
+      if (typeof renderTransactionTable === "function") renderTransactionTable();
+      if (status === "Success") window.location.href = "profile.html";
+    });
+  });
+</script>
+
+
+
+
+  
+</body>
+
+</html>

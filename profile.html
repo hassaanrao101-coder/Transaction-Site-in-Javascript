@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-300">
+
+
+  <div class="relative ">
+    <img src="profile bg.jpg" alt="Background" class="h-[200px] w-full object-cover">
+    <div class="p-1 bg-white rounded-full absolute left-1/2 -translate-x-1/2 -bottom-[70px]">
+      <img id="profilepic" src="shannn.jpg" alt="Profile Picture"
+        class="w-[130px] h-[130px] rounded-full border object-cover">
+      <button onclick="openCamera()"
+        class="absolute bottom-2 right-2 bg-gray-200 p-1 rounded-full text-xl shadow">📸</button>
+    </div>
+  </div>
+
+  <div id="cameraContainer" class="hidden fixed inset-0 bg-black bg-opacity-80 flex justify-center items-center z-50">
+    <div class="bg-white p-4 rounded-lg shadow-lg flex flex-col items-center">
+      <video id="video" autoplay class="w-[300px] h-[200px] rounded-md mb-4"></video>
+      <div class="flex gap-4">
+        <button onclick="capture()" class="bg-green-600 text-white px-4 py-2 rounded">Capture</button>
+        <button onclick="closeCamera()" class="bg-red-600 text-white px-4 py-2 rounded">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  </div>
+
+  <!-- Edit Button for Upload -->
+  <div class="ml-[635px] mt-[80px]">
+    <button id="EditBtn" class="bg-blue-900 text-white w-[80px] h-8 rounded-md">Edit</button>
+    <input type="file" id="fileInput" accept="image/*" class="hidden">
+  </div>
+
+  <!-- User Info -->
+  <div class="flex flex-col items-center mt-10">
+    <h2 id="usernameDisplay" class="text-3xl font-medium">Your Name</h2>
+    <h2 class="text-gray-600">Software Engineer at Tailwind CSS</h2>
+    <h2 class="text-gray-600">Punjab, Pakistan</h2>
+  </div>
+  <div class="flex flex-col mt-10 ml-10 space-y-4">
+    <div><strong>Birthday:</strong> <span class="text-gray-600">01-01-2002</span></div>
+    <div><strong>Joined:</strong> <span class="text-gray-600">10-May-2012</span></div>
+    <div><strong>Email:</strong> <span class="text-gray-600">Shaan000057@gmail.com</span></div>
+    <div><strong>Location:</strong> <span class="text-gray-600">Bahawalpur, Punjab</span></div>
+    <div><strong>Balance:</strong> <span id="user-balance" class="text-green-600">Rs. 0</span></div>
+    <div><strong>About:</strong> <span class="text-gray-600">Every day is a chance to learn something new and grow
+        stronger.</span></div>
+  </div>
+
+  <!-- Login History Section -->
+  <div class="mt-12 ml-10">
+    <h2 class="font-bold text-2xl">Login History</h2>
+    <div class="flex justify-between bg-gray-200 border px-4 py-2 w-[90%] mx-auto">
+      <div class="font-bold w-1/3 text-left">Photo</div>
+      <div class="font-bold w-1/3 text-center">Date</div>
+      <div class="font-bold w-1/3 text-right">Browser</div>
+    </div>
+    <div id="loginHistoryContainer" class="ml-4 mr-10"></div>
+    <div id="loginpagination" class="ml-10 mt-4 flex gap-2"></div>
+    <button id="clearLoginHistory" class="bg-red-600 text-white w-[200px] h-12 rounded-md mt-6">Clear Login
+      History</button>
+  </div>
+
+  <hr class="my-10 border-t">
+
+
+
+
+  <!-- Trans Work -->
+  <a href="transaction .html"
+    class="bg-blue-800 text-white w-[200px] h-12 rounded-md mt-6 ml-10 flex items-center justify-center ">Transaction</a>
+
+  <!-- Search Bar + Checkboxes -->
+  <div class="mt-10">
+    <h2 class="font-bold ml-10 text-2xl">Transaction History</h2><br>
+
+    <div class="flex my-5 mx-auto px-5 gap-10 flex-wrap">
+      <label class="transaction-id-label">
+  <input id="myCheckbox1" type="checkbox" class="transaction-id txn-filter" value="cardNumber" checked> Transaction ID
+</label>
+<label>
+  <input id="myCheckbox2" type="checkbox" class="transaction-amount txn-filter" value="amount" checked> Amount
+</label>
+<label>
+  <input id="mydateid" type="checkbox" class="transaction-date txn-filter" value="date" checked> Date
+</label>
+<label>
+  <input id="myid" type="checkbox" class="transaction-status txn-filter" value="status" checked> Status
+</label>
+
+
+
+    <input id="txnSearchInput" placeholder="Search by ID, Amount, Date, Status etc."
+      class="w-[900px] p-2 bg-gray-100 text-gray-900 rounded-md border ml-5">
+  </div>
+
+
+
+
+
+
+
+
+  <!-- Separate Filters -->
+<input   oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+    aria-label="digits only input"  type="text" id="searchId" placeholder="Transaction ID" class="border px-3 py-2 rounded" />
+<input   oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+    aria-label="digits only input"  id="searchAmount" placeholder="Amount" class="border px-3 py-2 rounded" />
+<input type="date" id="searchDate" class="border px-3 py-2 rounded">
+
+
+<select id="mySelect" class="border px-3 py-2 rounded">
+  <option value="all">All</option>
+  <option value="Success">Success</option>
+  <option value="Fail">Fail</option>
+</select>
+
+  <!-- <table class="min-w-full mt-6 table-auto mx-auto">
+      <thead>
+        <tr class="bg-gray-100">
+          <th class="px-4 py-2 text-left">Transaction ID</th>
+          <th class="px-4 py-2 text-left">Amount</th>
+          <th class="px-4 py-2 text-left">Date</th>
+          <th class="px-4 py-2 text-left">Status</th>
+        </tr>
+      </thead>
+         
+
+ <div id="historyContainer">
+        </div>
+
+        <ul id="results" class="mt-4 list-disc ml-5"></ul>
+
+        <tbody id="transactionHistory"></tbody>
+    </table>
+    <div id="transactionPagination" class="ml-10 mt-4 flex gap-2"></div> -->
+
+  <table class="min-w-full mt-6 table-auto mx-auto">
+    <thead>
+      <tr class="bg-gray-100">
+        <th class="px-4 py-2 text-left">Transaction ID</th>
+        <th class="px-4 py-2 text-left">Amount</th>
+        <th class="px-4 py-2 text-left">Date</th>
+        <th id="elementToHide" class="px-4 py-2 text-left">Status</th>
+      </tr>
+    </thead>
+    <tbody id="transactionHistory" class="perfect">
+      <!-- JS will inject rows here -->
+    </tbody>
+  </table>
+
+
+
+  <div id="transactionPagination" class="ml-10 mt-4 flex gap-2"></div>
+  <button id="clearTransactionHistory" class="bg-red-600 text-white w-[200px] h-12 rounded-md mt-6 ml-10">Clear
+    Transaction History</button>
+
+  <script src="profile.js"></script>
+
+  
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Cart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+    <nav class=" flex bg-gray-900 h-12 items-center">
+<h3 class="ml-16 text-gray-300">Free shipping for 9standard order over $100</h3>
+
+<div class="flex text-gray-300 ml-[40%] divide-x divide-gray-500">
+  <div class="px-2  border-grey-300"> Help & FAQS</div>
+  <div class="px-3">My Account</div>
+  <div class="px-3">EN</div>
+  <div class="px-3 border-l border-r border-gray-150">USD</div>
+</div>
+</nav>
+
+    <nav class=" bg-white flex  mt-4 sticky z-[999] top-0 shadow-md">
+       <div class="flex mr-2">
+        <span class="text-2xl font-bold ml-16 mb-6 mr-2"> SHAAN</span>
+        <span class="text-2xl font-normal"> STORE </span>
+       </div>
+
+
+<div class="flex ml-28 justify-between space-x-8">
+    <div class="hover:text-blue-500 "> Home  </div>
+ <div class="hover:text-blue-500"> Shop  </div>
+ <div class="hover:text-blue-500"> Features</div>
+ <div class="hover:text-blue-500"> News </div>
+ <div class="hover:text-blue-500"> contect  </div>
+ <div class="hover:text-blue-500"> Blog  </div>
+</div> 
+
+  <div class="flex ml-[30%] space-x-6 ">
+     <i class="fa-solid fa-magnifying-glass"></i>   
+<i id="carticon" onclick="toggleCart()"  class="fa-solid fa-cart-shopping cursor-pointer"></i>
+    <i class="fa-solid fa-heart"></i>
+  </div>
+</nav>
+
+<h1 class=" flex justify-center text-4xl font-bold  mt-12 "> Shopping Cart</h1>
+<div class="flex flex-col items-center w-full">
+  
+  <div class="w-[650px]">
+    <div class="flex justify-between items-center bg-gray-100 border mt-20 px-4 py-2">
+      <div class="font-bold text-left w-1/3">Photo</div>
+      <div class="font-bold text-center w-1/3">Price</div>
+      <div class="font-bold text-right w-1/3">Total</div>
+    </div>
+  </div>
+
+  
+  <div class="w-[650px] pt-10 px-4">
+    <div id="cart-items" class="space-y-4">
+      <!-- Cart items will appear here -->
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+  // window.onload = function () {
+  //   const cartContainer = document.getElementById('cart-items');
+  //   const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  //   if (cart.length === 0) {
+  //     cartContainer.innerHTML = '<p>Your cart is empty.</p>';
+  //     return;
+  //   }
+
+  //   cart.forEach(item => {
+  //     cartContainer.innerHTML += `
+  //       <div style="border-bottom:1px solid #ccc;  display:flex; justify-content:space-between; align-items:center;px-4 py-2 ml-4 mr-[30px]">
+  //         <img src="${item.img}" alt="${item.name}" style="width:60px; height:60px; object-fit:cover;">
+  //         <span>Rs. ${item.price}</span>
+  //         <span>Total: Rs. ${item.price}</span>
+  //       </div>
+  //     `;
+  //   });
+  // };
+  window.onload = function () {
+  const cartContainer = document.getElementById('cart-items');
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let subtotal = 0;
+
+  if (cart.length === 0) {
+    cartContainer.innerHTML = '<p>Your cart is empty.</p>';
+    return;
+  }
+
+  cart.forEach(item => {
+    const price = parseFloat(item.price);
+    subtotal += price;
+
+    cartContainer.innerHTML += `
+      <div class="flex justify-between items-center border-b pb-2 px-2">
+        <img src="${item.img}" alt="${item.name}" style="width:60px; height:60px; object-fit:cover;">
+        <span>Rs. ${price.toFixed(2)}</span>
+        <span>Total: Rs. ${price.toFixed(2)}</span>
+      </div>
+    `;
+  });
+
+  cartContainer.innerHTML += `
+    <div class="flex justify-between mt-6 border-t pt-4 font-semibold text-lg">
+      <span>Subtotal:</span>
+      <span>Rs. ${subtotal.toFixed(2)}</span>
+    </div>
+  `;
+};
+function saveCartToHistory() {
+  const currentCart = JSON.parse(localStorage.getItem('cart')) || [];
+  if (currentCart.length === 0) return;
+
+  const cartHistory = JSON.parse(localStorage.getItem('cartHistory')) || [];
+
+  const newOrder = {
+    date: new Date().toLocaleString(),
+    items: currentCart,
+  };
+
+  cartHistory.push(newOrder);
+  localStorage.setItem('cartHistory', JSON.stringify(cartHistory));
+  localStorage.removeItem('cart'); 
+  alert("Order placed and saved to history!");
+}
+
+</script>
+
+  
+</body>
+</html>

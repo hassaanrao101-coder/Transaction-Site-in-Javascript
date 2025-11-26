@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <!-- Profile Section -->
+  <div class="relative">
+    <img src="profile bg.jpg" alt="" class="h-[200px] w-full" />
+    <div class="p-1 bg-white rounded-full absolute left-1/2 -translate-x-1/2 -bottom-[70px]">
+      <img id="profilepic" src="shannn.jpg" alt="" class="w-[130px] h-[130px] rounded-full border border-gray-300 object-cover" />
+      <button id="cameraBtn" onclick="openCamera()" class="absolute bottom-2 right-2 bg-gray-200 p-1 rounded-full text-xl shadow">📸</button>
+    </div>
+  </div>
+
+  <!-- Camera Modal -->
+  <div id="cameraContainer" class="hidden fixed inset-0 bg-black bg-opacity-80 flex justify-center items-center z-50">
+    <div class="bg-white p-4 rounded-lg shadow-lg flex flex-col items-center">
+      <video id="video" autoplay class="w-[300px] h-[200px] rounded-md mb-4"></video>
+      <div class="flex gap-4">
+        <button onclick="capture()" class="bg-green-600 text-white px-4 py-2 rounded">Capture</button>
+        <button onclick="closeCamera()" class="bg-red-600 text-white px-4 py-2 rounded">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ml-[635px] mt-[80px]">
+    <button id="EditBtn" class="bg-blue-900 text-white w-[80px] h-8 rounded-md">Edit</button>
+    <input type="file" id="fileInput" accept="image/*" style="display: none;" />
+  </div>
+
+  <!-- Profile Info -->
+  <div class="flex flex-col items-center mt-[10px]">
+    <h2 class="text-3xl font-medium">MUHAMMAD HASSAAN</h2>
+    <h2 class="text-gray-600">Software Engineer at Tailwind CSS</h2>
+    <h2 class="text-gray-600">Punjab, Pakistan</h2>
+  </div>
+
+  <!-- Personal Info -->
+  <div class="flex flex-col">
+    <h1 class="text-2xl font-bold ml-4">Personal info</h1><br />
+    <div class="flex"><h2 class="font-bold ml-10">Birthday:</h2><h2 class="ml-4 text-gray-600">01-01-2002</h2></div><br />
+    <div class="flex"><h2 class="font-bold ml-10">Joined:</h2><h2 class="ml-4 text-gray-600">10-May-2012</h2></div><br />
+    <div class="flex"><h2 class="font-bold ml-10">Email:</h2><h2 class="ml-4 text-gray-600">Shaan000057@gmail.com</h2></div><br />
+    <div class="flex"><h2 class="font-bold ml-10">Location:</h2><h2 class="ml-4 text-gray-600">Bahawalpur, Punjab, Pakistan</h2></div><br />
+    <div class="flex"><h2 class="font-bold ml-10">Phone:</h2><h2 class="ml-4 text-gray-600">012-789-005</h2></div><br />
+    <div class="flex"><h2 class="font-bold ml-10">About:</h2><h2 class="ml-4 text-gray-600">"Every day is a chance to learn something new and grow stronger."</h2></div>
+  </div>
+
+  <button id="Transaction" class="bg-blue-800 text-white w-[200px] h-12 rounded-md mt-6 ml-10">Transaction</button>
+
+  <!-- Login History Section -->
+  <div class="mt-10 px-10">
+    <h2 class="font-bold text-2xl">Login History</h2>
+    <input id="searchInput" placeholder="Search By Date or Browser" class="w-full mt-4 p-2 bg-gray-100 text-gray-900 rounded-md border border-grey-300" />
+    <div class="flex items-center gap-6 mt-4">
+      <label><input type="checkbox" id="dateCheckbox" checked class="mr-2" />Date</label>
+      <label><input type="checkbox" id="browserCheckbox" checked class="mr-2" />Browser</label>
+    </div>
+    <table class="w-full mt-6 border border-gray-200">
+      <thead class="bg-gray-100">
+        <tr>
+          <th>Photo</th>
+          <th>Date <span id="dateSortIcon" onclick="sortLoginTable(1)" class="cursor-pointer">⬍</span></th>
+          <th>Browser <span id="browserSortIcon" onclick="sortLoginTable(2)" class="cursor-pointer">⬍</span></th>
+        </tr>
+      </thead>
+      <tbody id="loginHistoryBody"></tbody>
+    </table>
+    <div id="paginationControls" class="mt-4 flex gap-2"></div>
+    <button onclick="clearLoginHistory()" class="bg-red-600 text-white w-[200px] h-12 rounded-md mt-6">Clear Login History</button>
+  </div>
+
+  <!-- Transaction History Section -->
+  <div class="mt-10 px-10">
+    <h2 class="font-bold text-2xl">Transaction History</h2>
+    <input id="SearchInput" placeholder="Search By ID, Date, Amount etc" class="w-full mt-4 p-2 bg-gray-100 text-gray-900 rounded-md border border-grey-300" />
+    <div class="flex flex-wrap gap-6 mt-4">
+      <label><input type="checkbox" id="idCheckbox" checked class="mr-2" />Transaction ID</label>
+      <label><input type="checkbox" id="amountCheckbox" checked class="mr-2" />Amount</label>
+      <label><input type="checkbox" id="tradateCheckbox" checked class="mr-2" />Date</label>
+      <label><input type="checkbox" id="cvcCheckbox" checked class="mr-2" />CVC</label>
+      <label><input type="checkbox" id="statusCheckbox" checked class="mr-2" />Status</label>
+    </div>
+    <table class="w-full mt-6 border border-gray-200">
+      <thead class="bg-gray-100">
+        <tr>
+          <th>Transaction ID <span id="idSortIcon" onclick="sortTable(3)" class="cursor-pointer">⬍</span></th>
+          <th>Amount <span id="amountSortIcon" onclick="sortTable(4)" class="cursor-pointer">⬍</span></th>
+          <th>Date <span id="tradateSortIcon" onclick="sortTable(5)" class="cursor-pointer">⬍</span></th>
+          <th>CVC <span id="cvcSortIcon" onclick="sortTable(6)" class="cursor-pointer">⬍</span></th>
+          <th>Status <span id="statusSortIcon" onclick="sortTable(7)" class="cursor-pointer">⬍</span></th>
+        </tr>
+      </thead>
+      <tbody id="transactionHistoryBody"></tbody>
+    </table>
+    <div id="PaginationControls" class="mt-4 flex gap-2"></div>
+    <button onclick="ClearHistory()" class="bg-red-600 text-white w-[200px] h-12 rounded-md mt-6">Clear Transaction History</button>
+  </div>
+
+  <script src="logic.js"></script>
+</body>
+</html>

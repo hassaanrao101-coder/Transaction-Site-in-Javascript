@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+    
+<nav class=" flex bg-gray-900 h-12 items-center">
+<h3 class="ml-16 text-gray-300">Free shipping for 9standard order over $100</h3>
+
+<div class="flex text-gray-300 ml-[40%] divide-x divide-gray-500">
+  <div class="px-2  border-grey-300"> Help & FAQS</div>
+  <div class="px-3">My Account</div>
+  <div class="px-3">EN</div>
+  <div class="px-3 border-l border-r border-gray-150">USD</div>
+</div>
+</nav>
+
+
+
+
+    <nav class=" bg-white flex  mt-4 sticky z-[999] top-0 shadow-md">
+       <div class="flex mr-2">
+        <span class="text-2xl font-bold ml-16 mb-6 mr-2"> SHAAN</span>
+        <span class="text-2xl font-normal"> STORE </span>
+       </div>
+
+
+<div class="flex ml-28 justify-between space-x-8">
+    <div class="hover:text-blue-500 "> Home  </div>
+ <div class="hover:text-blue-500"> Shop  </div>
+ <div class="hover:text-blue-500"> Features</div>
+ <div class="hover:text-blue-500"> News </div>
+ <div class="hover:text-blue-500"> contect  </div>
+ <div class="hover:text-blue-500"> Blog  </div>
+</div> 
+
+  <div class="flex ml-[30%] space-x-6 ">
+     <i class="fa-solid fa-magnifying-glass"></i>   
+<i id="carticon" onclick="toggleCart()"  class="fa-solid fa-cart-shopping cursor-pointer"></i>
+    <i class="fa-solid fa-heart"></i>
+  </div>
+    
+</nav>
+
+<div class="relative w-auto flex  items-center bg-black">
+  <img src="Black-Brown-Leather-Jacket-1.jpg" alt="Jacket" class="w-full h-auto">
+  
+  <button class="absolute text-white bg-blue-400 hover:bg-gray-800 rounded-lg font-semibold px-6 py-2 ml-[45%] mt-[265px]">
+    Shop Now
+  </button>
+</div>
+
+
+
+  <div>
+    <h1 class="text-gray-900 text-4xl font-bold mb-4 ml-4">Product Overview</h1>
+
+   <div class="flex">
+ <div class="flex space-x-8 ml-2">
+      <div class="text-gray-500 hover:underline cursor-pointer">All Products</div>
+      <div class="text-gray-500 hover:underline cursor-pointer">Mens</div>
+      <div class="text-gray-500 hover:underline cursor-pointer">Womens</div>
+      <div class="text-gray-500 hover:underline cursor-pointer">Bags</div>
+      <div class="text-gray-500 hover:underline cursor-pointer">Shoes</div>
+      <div class="text-gray-500 hover:underline cursor-pointer">Watches</div>
+ </div>
+    <div class="flex bg-gray-300 w-[220px] h-[45px] items-center ml-[46%] mb-6 space-x-2 border border-gray-300 rounded-lg px-4 shadow-md">
+  <i class="fa-solid fa-magnifying-glass text-gray-600"></i>
+  <input type="text" placeholder="Search" class="bg-gray-300 outline-none border-none text-gray-700 w-full placeholder-gray-700"
+  />
+</div>
+
+   </div>
+   
+  </div>
+
+<!-- LINE NO  01 -->
+
+ <div class="flex mx-auto justify-center ">
+  <div class="mx-auto b rounded-xl  overflow-hidden">
+ <img src="audi-s5-audi-car-blue-cars-wallpaper-preview.jpg" alt="" class="w-[300px] h-[400px]">
+    <div class="p-4">
+    <div class="flex justify-between items-start p-4  rounded  ">
+  <div>
+    <p class="text-gray-800 text-base font-medium">Audi Car</p>
+    <p class="text-green-600 font-bold mt-1">Rs. 1,009</p>
+  </div>
+  <button class=" add-to-cart text-white py-2 px-4 rounded-lg text-white bg-blue-400 hover:bg-gray-800 transition duration-200"
+    data-name = "Audi Car"
+    data-price = "1,009"
+    data-img = "audi-s5-audi-car-blue-cars-wallpaper-preview.jpg" >
+    Add to Cart
+  </button></div>
+</div>
+</div>
+
+ <div class="mx-auto b rounded-xl  overflow-hidden ">
+  <img src="product-11.jpg.webp" alt="" class="w-[300px] h-[400px]">
+  <div class="p-4">
+     <div class="flex justify-between items-start p-4  rounded  ">
+  <div>
+    <p class="text-gray-800 text-base font-medium">Ruffle Shirt</p>
+    <p class="text-green-600 font-bold mt-1">Rs. 1,469</p>
+  </div>
+  <button class=" add-to-cart py-2 px-4 rounded-lg text-white bg-blue-400 hover:bg-gray-800 transition duration-200"
+   data-name ="Ruffle Shirt"
+   data-price="1,469"
+   data-img="product-11.jpg.webp">
+    Add to Cart
+  </button>
+</div>
+  </div>
+
+</div>
+
+ <div class="max-w-xs mx-auto  rounded-xl  overflow-hidden">
+  <img src="product-15.jpg.webp" alt="" class="w-[300px] h-[400px]">
+  <div class="p-4">
+     <div class="flex justify-between items-start p-4  rounded  ">
+  <div>
+    <p class="text-gray-800 text-base font-medium">Ruffle Shirt</p>
+    <p class="text-green-600 font-bold mt-1">Rs. 1,469</p>
+  </div>
+   <button class=" add-to-cart py-2 px-4 rounded-lg text-white bg-blue-400 hover:bg-gray-800 transition duration-200"
+    data-name ="Ruffle Shirt"
+   data-price=" 1,469"
+   data-img="product-15.jpg.webp">
+    Add to Cart
+  </button>
+</div>
+  </div>
+</div>
+
+
+ <div class="max-w-xs mx-auto  rounded-xl  overflow-hidden">
+  <img src="87084397_99_B.avif" alt=" " class="w-[300px] h-[400px]">
+  <div class="p-4">
+     <div class="flex justify-between items-start p-4  rounded  ">
+  <div>
+    <p class="text-gray-800 text-base font-medium">Ruffle Shirt</p>
+    <p class="text-green-600 font-bold mt-1">Rs. 1,469</p>
+  </div>
+   <button class=" add-to-cart py-2 px-4 rounded-lg text-white bg-blue-400 hover:bg-gray-800 transition duration-200"
+    data-name ="Ruffle Shirt"
+   data-price=" 1,469"
+   data-img="87084397_99_B.avif">
+    Add to Cart
+  </button>
+</div>
+  </div>
+</div>
+
+</div>
+<br>
+<br>
+<br>
+<!-- LINE NO 02 -->
+<div class="flex  justify-center gap-8">
+
+ <div class="max-w-xs mx-auto  rounded-xl  overflow-hidden">
+  <img src="71ZNO7FnxaL._UF894,1000_QL80_.jpg" alt=" " class="w-[300px] h-[400px]">
+  <div class="p-4">
+     <div class="flex justify-between items-start p-4  rounded  ">
+  <div>
+    <p class="text-gray-800 text-base font-medium">Ruffle Shirt</p>
+    <p class="text-green-600 font-bold mt-1">Rs. 1,469</p>
+  </div>
+   <button class=" add-to-cart py-2 px-4 rounded-lg text-white bg-blue-400 hover:bg-gray-800 transition duration-200"
+    data-name ="Ruffle Shirt"
+   data-price=" 1,469"
+   data-img="71ZNO7FnxaL._UF894,1000_QL80_.jpg">
+    Add to Cart
+  </button>
+</div>
+  </div>
+</div>
+
+
+ <div class="max-w-xs mx-auto  rounded-xl  overflow-hidden">
+  <img src="Black-Brown-Leather-Jacket-1.jpg" alt=" " class="w-[300px] h-[400px]">
+  <div class="p-4">
+    <div class="flex justify-between items-start p-4  rounded  ">
+  <div>
+    <p class="text-gray-800 text-base font-medium">Ruffle Shirt</p>
+    <p class="text-green-600 font-bold mt-1">Rs. 1,469</p>
+  </div>
+   <button class=" add-to-cart py-2 px-4 rounded-lg text-white bg-blue-400 hover:bg-gray-800 transition duration-200"
+    data-name ="Ruffle Shirt"
+   data-price="1,469<"
+   data-img="Black-Brown-Leather-Jacket-1.jpg">
+    Add to Cart
+  </button>
+</div>
+  </div>
+</div>
+
+
+
+ <div class="max-w-xs mx-auto  rounded-xl  overflow-hidden">
+  <img src="images.jpg" alt=" " class="w-[300px] h-[400px]">
+  <div class=" p-4">
+  <div class="flex justify-between items-start p-4  rounded  ">
+  <div>
+    <p class="text-gray-800 text-base font-medium">Ruffle Shirt</p>
+    <p class="text-green-600 font-bold mt-1">Rs. 1,469</p>
+  </div>
+  <button class=" add-to-cart py-2 px-4 rounded-lg text-white bg-blue-400 hover:bg-gray-800 transition duration-200"
+  data-name="Ruffle Shirt"
+  data-price="1,469"
+  data-img="images.jpg">
+    Add to Cart
+  </button>
+</div>
+
+  </div>
+</div>
+
+
+
+ <div class="max-w-xs mx-auto  rounded-xl  overflow-hidden">
+  <img src="product-14.jpg.webp" alt=" " class="w-[300px] h-[400px]">
+  <div class="p-4">
+     <div class="flex justify-between items-start p-4  rounded  ">
+  <div>
+    <p class="text-gray-800 text-base font-medium">Ruffle Shirt</p>
+    <p class="text-green-600 font-bold mt-1">Rs. 1,469</p>
+  </div>
+   <button class=" add-to-cart py-2 px-4 rounded-lg text-white bg-blue-400 hover:bg-gray-800 transition duration-200"
+    data-name="Ruffle Shirt"
+  data-price="1,469"
+  data-img="product-14.jpg.webp">
+    Add to Cart
+  </button>
+</div>
+  </div>
+</div>
+
+</div>
+<br>
+<br>
+<br>
+<!-- LINE NO 03 -->
+<div class="flex mx-auto justify-center ">
+  <div class="mx-auto b rounded-xl  overflow-hidden">
+ <img src="product-12.jpg.webp" alt="" class="w-[300px] h-[400px]">
+    <div class="p-4">
+    <div class="flex justify-between items-start p-4  rounded  ">
+  <div>
+    <p class="text-gray-800 text-base font-medium">Ruffle Shirt</p>
+    <p class="text-green-600 font-bold mt-1">Rs. 1,469</p>
+  </div>
+   <button class=" add-to-cart py-2 px-4 rounded-lg text-white bg-blue-400 hover:bg-gray-800 transition duration-200"
+    data-name ="Ruffle Shirt"
+   data-price="1,469"
+   data-img="product-12.jpg.webp">
+    Add to Cart
+  </button>
+</div>
+  </div>
+</div>
+
+ <div class="mx-auto b rounded-xl  overflow-hidden ">
+  <img src="free-photo-of-back-view-of-black-audi-a7.jpeg" alt="" class="w-[300px] h-[400px]">
+  <div class="p-4">
+    <div class="flex justify-between items-start p-4  rounded  ">
+  <div>
+    <p class="text-gray-800 text-base font-medium">Ruffle Shirt</p>
+    <p class="text-green-600 font-bold mt-1">Rs. 1,469</p>
+  </div>
+   <button class=" add-to-cart py-2 px-4 rounded-lg text-white bg-blue-400 hover:bg-gray-800 transition duration-200"
+    data-name ="Ruffle Shirt"
+   data-price="1,469"
+   data-img="free-photo-of-back-view-of-black-audi-a7.jpeg">
+    Add to Cart
+  </button>
+</div>
+  </div>
+</div>
+
+ <div class="max-w-xs mx-auto  rounded-xl  overflow-hidden">
+  <img src="product-15.jpg.webp" alt="" class="w-[300px] h-[400px]">
+  <div class="p-4">
+     <div class="flex justify-between items-start p-4  rounded  ">
+  <div>
+    <p class="text-gray-800 text-base font-medium">Ruffle Shirt</p>
+    <p class="text-green-600 font-bold mt-1">Rs. 1,469</p>
+  </div>
+   <button class=" add-to-cart text-white py-2 px-4 rounded-lg text-white bg-blue-400 hover:bg-gray-800 transition duration-200"
+   data-name ="Ruffle Shirt"
+   data-price=" 1,469"
+   data-img="product-15.jpg.webp">
+    Add to Cart
+  </button>
+</div>
+  </div>
+</div>
+
+
+ <div class="max-w-xs mx-auto  rounded-xl  overflow-hidden">
+  <img src="product-09.jpg.webp" alt=" " class="w-[300px] h-[400px]">
+  <div class="p-4">
+    <div class="flex justify-between items-start p-4  rounded  ">
+  <div>
+    <p class="text-gray-800 text-base font-medium">Ruffle Shirt</p>
+    <p class="text-green-600 font-bold mt-1">Rs. 1,469</p>
+  </div>
+   <button onclick="window.location.href = 'viewcart.html' " class=" add-to-cart py-2 px-4 rounded-lg text-white bg-blue-400 hover:bg-gray-800 transition duration-200"
+    data-name ="Ruffle Shirt"
+   data-price="1,469 "
+   data-img="product-09.jpg.webp">
+    Add to Cart
+  </button>
+</div>
+  </div>
+</div>
+
+</div>
+
+<br>
+
+
+<footer class="bg-gray-900 text-white w-full">
+  <div class="max-w-7xl mx-auto px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+    
+    
+    <div>
+      <h1 class="text-2xl font-bold mb-6">Categories</h1>
+      <ul class="space-y-4 text-gray-300">
+        <li>Women</li>
+        <li>Men</li>
+        <li>Shoes</li>
+        <li>Watches</li>
+      </ul>
+    </div>
+
+    <div>
+      <h1 class="text-2xl font-bold mb-6">Help</h1>
+      <ul class="space-y-4 text-gray-300">
+        <li>Track Order</li>
+        <li>Return</li>
+        <li>Shipping</li>
+        <li>FAQs</li>
+      </ul>
+    </div>
+
+    <div>
+      <h1 class="text-2xl font-bold mb-6">Get in Touch</h1>
+      <p class="text-gray-300">
+        Any questions? Let us know in store at 8th floor, 379 Hudson St,
+        New York, NY 10018 or call us on (+1) 96 716 6879
+      </p>
+    </div>
+
+  
+    <div>
+      <h1 class="text-2xl font-bold mb-6">Newsletter</h1>
+      <input type="email" placeholder="email@example.com"class="w-full p-3  text-gray-900 placeholder-gray-700">
+  
+    </div>
+
+  </div>
+
+  <div class=" border-gray-700 mt-12 py-6 text-center text-sm text-gray-400">
+    <p>Copyright ©2025 All rights reserved | This template is made with ❤️ by Colorlib</p>
+  </div>
+</footer>
+   
+
+ <section id="cartpanel" class="flex flex-col top-0 right-0 transition-transform transform translate-x-full fixed w-[500px] h-[100vh] shadow-lg ease-in-out duration-300 z-[1000] bg-white">
+  <button id="closeicon" onclick="closeCart()" class="text-2xl absolute top-4 right-4 text-gray-700">×</button>
+
+  <div class="flex-grow overflow-y-auto pt-10 px-8">
+    <h1 class="text-3xl font-bold mt-2">Your Cart</h1>
+    <div id="cart-items" class="p-4 space-y-4">
+     
+    </div>
+  </div>
+
+ <div class=" ml-28 border-t  justify-end">
+  <a href="viewcart.html" 
+     class="bg-black rounded-xl text-white font-medium w-[200px] h-[48px] hover:bg-gray-500 flex items-center justify-center ">
+    View Cart
+  </a>
+</div>
+</section>
+
+
+    </section>
+<script>
+  function toggleCart() {
+    document.getElementById("cartpanel").classList.remove('translate-x-full');
+    loadCartItems(); 
+  }
+
+  function closeCart() {
+    document.getElementById('cartpanel').classList.add('translate-x-full');
+  }
+
+  const cartItemsContainer = document.getElementById('cart-items');
+
+  function loadCartItems() {
+    cartItemsContainer.innerHTML = '';
+
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    cart.forEach(item => {
+      const itemDiv = document.createElement('div');
+      itemDiv.classList = 'flex items-center gap-4 border-b pb-4';
+
+      itemDiv.innerHTML = `
+        <img src="${item.img}" alt="${item.name}" class="w-20 h-20 object-cover rounded">
+        <div>
+          <h4 class="text-gray-800 font-medium">${item.name}</h4>
+          <p class="text-green-600 font-bold">Rs. ${item.price}</p>
+        </div>
+      `;
+
+      cartItemsContainer.appendChild(itemDiv);
+    });
+  }
+
+
+  const addToCartButtons = document.querySelectorAll('.add-to-cart');
+  addToCartButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const name = button.getAttribute('data-name');
+      const price = button.getAttribute('data-price');
+      const img = button.getAttribute('data-img');
+
+      const newItem = { name, price, img };
+
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+      cart.push(newItem); 
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      
+    });
+  });
+</script>
+
+
+
+</body>
+</html>
